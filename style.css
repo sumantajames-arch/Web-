@@ -1,0 +1,451 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Hind Siliguri',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#312e81,#6d28d9);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#ffffff18 0%,transparent 60%),
+    linear-gradient(135deg,#0f172a,#312e81,#6d28d9);
+    z-index:-2;
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(#ffffff33 1px,transparent 1px);
+    background-size:40px 40px;
+    opacity:.25;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+.glass{
+    width:100%;
+    max-width:430px;
+    padding:35px 28px;
+    border-radius:28px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 15px 45px rgba(0,0,0,.35);
+    text-align:center;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:15px;
+    color:#fff;
+}
+
+.subtitle{
+    line-height:1.8;
+    color:#ececec;
+    margin-bottom:30px;
+    font-size:17px;
+}
+
+.card{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:18px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,.15);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.card h2{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.card p{
+    color:#ddd;
+    line-height:1.6;
+}
+
+.card span{
+    display:inline-block;
+    margin-top:15px;
+    color:#ffd369;
+    font-weight:bold;
+}
+/* ===== Buttons ===== */
+
+.main-btn,
+.unlock-btn,
+.back-btn,
+.next-btn{
+    display:inline-block;
+    width:100%;
+    padding:16px;
+    margin-top:18px;
+    border:none;
+    border-radius:16px;
+    text-decoration:none;
+    text-align:center;
+    font-size:17px;
+    font-weight:700;
+    font-family:'Hind Siliguri',sans-serif;
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+.main-btn{
+    background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(255,77,109,.35);
+}
+
+.unlock-btn{
+    background:linear-gradient(135deg,#ffd43b,#ff922b);
+    color:#222;
+    animation:glow 1.8s infinite;
+}
+
+.back-btn{
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#7c4dff,#b388ff);
+    color:#fff;
+}
+
+.main-btn:hover,
+.unlock-btn:hover,
+.back-btn:hover,
+.next-btn:hover{
+    transform:translateY(-4px) scale(1.02);
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:25px;
+}
+
+/* ===== Joke Box ===== */
+
+.emoji{
+    font-size:28px;
+    margin:18px 0;
+    animation:bounce 2s infinite;
+}
+
+.joke-box{
+    display:none;
+    margin-top:20px;
+    padding:18px;
+    border-radius:18px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.15);
+    line-height:1.8;
+}
+
+.bottom-text{
+    margin-top:20px;
+    color:#ffd6e7;
+    font-size:15px;
+}
+
+/* ===== Music ===== */
+
+.music-card iframe{
+    width:100%;
+    border:none;
+    border-radius:18px;
+    margin:20px 0;
+}
+
+.note{
+    color:#f5e9ff;
+    line-height:1.8;
+}
+
+/* ===== VIP ===== */
+
+.lock-icon{
+    font-size:85px;
+    margin-bottom:15px;
+    animation:lockFloat 2.5s ease-in-out infinite;
+}
+
+.surprise-box{
+    display:none;
+    margin-top:25px;
+    padding:22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.15);
+    line-height:1.9;
+}
+
+.heart{
+    font-size:28px;
+    margin-top:15px;
+    animation:bounce 1.5s infinite;
+}
+/* ===== Background Animation ===== */
+
+.background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        transparent,
+        rgba(255,255,255,.04),
+        transparent
+    );
+    animation:bgMove 12s linear infinite;
+}
+
+/* ===== Rain Effect ===== */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px);
+    background-size:2px 18px;
+    opacity:.12;
+    pointer-events:none;
+    animation:rain .45s linear infinite;
+}
+
+/* ===== Floating Hearts ===== */
+
+body::after{
+    content:"💖   🌸   🤍   ✨   💕";
+    position:fixed;
+    left:0;
+    bottom:-50px;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    opacity:.55;
+    pointer-events:none;
+    animation:hearts 16s linear infinite;
+}
+
+/* ===== Glass Hover ===== */
+
+.glass:hover{
+    box-shadow:0 20px 60px rgba(255,255,255,.15);
+}
+
+/* ===== Card Glow ===== */
+
+.card:hover{
+    box-shadow:0 0 25px rgba(255,255,255,.18);
+}
+
+/* ===== Animations ===== */
+
+@keyframes rain{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:0 18px;
+    }
+}
+
+@keyframes bgMove{
+    0%{
+        transform:translateY(-100%);
+    }
+    100%{
+        transform:translateY(100%);
+    }
+}
+
+@keyframes hearts{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes glow{
+    0%{
+        box-shadow:0 0 10px #ffd43b;
+    }
+    50%{
+        box-shadow:0 0 30px #ffd43b;
+    }
+    100%{
+        box-shadow:0 0 10px #ffd43b;
+    }
+}
+
+@keyframes lockFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+/* ===== Premium Theme ===== */
+
+.music-bg{
+    background:linear-gradient(135deg,#1a103d,#3b1f6b,#6c3db8);
+}
+
+.vip-bg{
+    background:linear-gradient(135deg,#090909,#1c1c2e,#472183);
+}
+
+/* ===== Smooth Scroll ===== */
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* ===== Selection ===== */
+
+::selection{
+    background:#ff6fa9;
+    color:#fff;
+}
+
+/* ===== Scrollbar ===== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#1d1d2f;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#b56cff;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#ff7eb3;
+}
+
+/* ===== Fade Up ===== */
+
+.glass{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== Mobile ===== */
+
+@media(max-width:480px){
+
+    .glass{
+        padding:22px;
+        border-radius:22px;
+    }
+
+    h1{
+        font-size:27px;
+    }
+
+    h2{
+        font-size:21px;
+    }
+
+    .subtitle,
+    p{
+        font-size:15px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .main-btn,
+    .unlock-btn,
+    .back-btn,
+    .next-btn{
+        font-size:16px;
+        padding:14px;
+    }
+
+    .lock-icon{
+        font-size:70px;
+    }
+}
+
+/* ===== Desktop ===== */
+
+@media(min-width:768px){
+
+    .glass{
+        max-width:500px;
+    }
+
+    h1{
+        font-size:36px;
+    }
+
+    .card:hover{
+        transform:translateY(-8px) scale(1.03);
+    }
+}
